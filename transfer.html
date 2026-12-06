@@ -1,0 +1,4 @@
+<!doctype html><meta name="viewport" content="width=device-width"><title>Moving your saved SK8 tuning</title><p style="font:16px system-ui;padding:32px">Opening your saved playtest tuning in the editor…</p><script>
+const destination='https://sk8-tuning.wmvc-prod.workers.dev/editor',state=new URLSearchParams(location.search).get('state');
+if(state&&/^[a-zA-Z0-9-]{16,80}$/.test(state)){let settings=null;try{settings=JSON.parse(localStorage.getItem('sk8.tune.v1'));}catch{}const data=JSON.stringify({state,settings}),bytes=new TextEncoder().encode(data),payload=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');location.replace(destination+'#import='+payload);}else document.body.textContent='Open the private tuning editor to transfer your saved settings.';
+</script>
