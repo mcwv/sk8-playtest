@@ -1,6 +1,21 @@
 <!doctype html>
 <html>
 <head>
+<!-- Direct GA4 tracking for the public playtest -->
+<script>
+(function () {
+  if (location.hostname !== 'mcwv.github.io' || !/^\/sk8-playtest(?:\/|$)/.test(location.pathname) || window.SK8_EDITOR) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-3SVVRTYW34');
+  var tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-3SVVRTYW34';
+  document.head.appendChild(tag);
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Goofy Plaza - VX1000</title>
